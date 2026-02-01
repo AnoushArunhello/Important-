@@ -17,7 +17,26 @@
       color: white;
     }
 
+    /* LOADING SCREEN */
+    .loading {
+      text-align: center;
+    }
+
+    .loading h1 {
+      font-size: 1.6rem;
+      color: #ff4d4d;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .countdown {
+      font-size: 4rem;
+      font-weight: bold;
+    }
+
+    /* MAIN PANEL */
     .panel {
+      display: none;
       width: 90%;
       max-width: 380px;
       background: #2c2f3b;
@@ -40,7 +59,7 @@
       margin-bottom: 10px;
     }
 
-    h1 {
+    h2 {
       font-size: 1.4rem;
       margin-bottom: 20px;
     }
@@ -101,11 +120,18 @@
 </head>
 <body>
 
-  <div class="panel">
-    <div class="meeting">🚨 EMERGENCY MEETING 🚨</div>
+  <!-- LOADING / COUNTDOWN -->
+  <div class="loading" id="loading">
+    <h1>🚨 EMERGENCY MEETING 🚨</h1>
+    <div class="countdown" id="countdown">3</div>
+  </div>
+
+  <!-- MAIN GAME -->
+  <div class="panel" id="panel">
+    <div class="meeting">EMERGENCY MEETING</div>
     <div class="crewmate">👨‍🚀</div>
 
-    <h1>Will you be my Valentine?</h1>
+    <h2>Will you be my Valentine?</h2>
 
     <div class="sus-text" id="susText">Sus level: 92%</div>
     <div class="sus-bar">
@@ -121,6 +147,22 @@
   </div>
 
   <script>
+    let count = 3;
+    const countdownEl = document.getElementById("countdown");
+    const loading = document.getElementById("loading");
+    const panel = document.getElementById("panel");
+
+    const timer = setInterval(() => {
+      count--;
+      if (count > 0) {
+        countdownEl.innerText = count;
+      } else {
+        clearInterval(timer);
+        loading.style.display = "none";
+        panel.style.display = "block";
+      }
+    }, 1000);
+
     function voteYes() {
       document.getElementById("susFill").style.width = "0%";
       document.getElementById("susText").innerText = "Sus level: 0%";
@@ -132,7 +174,7 @@
     function voteNo() {
       document.getElementById("result").style.display = "block";
       document.getElementById("result").innerHTML =
-        "<strong>Anoush is not An Impostor </strong><br>Why would you do this 💔";
+        "<strong>Anoush is not An Impostor 😭</strong><br>Why would you vote this way 💔";
     }
   </script>
 
