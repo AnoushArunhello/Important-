@@ -2,111 +2,118 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Emergency Meeting 🚨</title>
+  <title>Emergency Meeting</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <style>
     body {
       margin: 0;
       height: 100vh;
-      background: radial-gradient(circle at top, #1b2735, #090a0f);
+      background: radial-gradient(circle at top, #1b2735, #0b0e14);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont;
+      font-family: Arial, Helvetica, sans-serif;
       color: white;
     }
 
-    .card {
+    .panel {
       width: 90%;
       max-width: 380px;
-      background: #2b2f3a;
-      border-radius: 20px;
-      padding: 28px 22px;
+      background: #2c2f3b;
+      border-radius: 18px;
+      padding: 24px 20px;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
-      border: 3px solid #ff4d6d;
+      border: 4px solid #c43c3c;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
     }
 
-    .alert {
-      font-size: 1rem;
+    .meeting {
+      font-weight: bold;
       letter-spacing: 1px;
-      color: #ff4d6d;
-      margin-bottom: 10px;
+      color: #ff4d4d;
+      margin-bottom: 12px;
+    }
+
+    .crewmate {
+      font-size: 3.2rem;
+      margin-bottom: 8px;
     }
 
     h1 {
-      font-size: 1.6rem;
-      margin-bottom: 20px;
+      font-size: 1.4rem;
+      margin-bottom: 22px;
     }
 
     .buttons {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     button {
       padding: 14px;
-      font-size: 1.1rem;
-      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 10px;
       border: none;
-      font-weight: 700;
     }
 
-    .yes {
-      background: #ff4d6d;
+    .vote {
+      background: #4caf50;
       color: white;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255,77,109,0.4);
     }
 
-    .yes:active {
-      transform: scale(0.96);
+    .vote:active {
+      transform: scale(0.97);
     }
 
-    .no {
+    .skip {
       background: #555;
       color: #aaa;
       cursor: not-allowed;
-      pointer-events: none; /* ❌ non-clickable */
+      pointer-events: none; /* non-clickable */
     }
 
     .result {
       display: none;
       margin-top: 22px;
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       line-height: 1.4;
-      color: #9effa1;
+      color: #a6ffb0;
     }
 
-    .crewmate {
-      font-size: 3rem;
-      margin-bottom: 10px;
+    .small {
+      font-size: 0.95rem;
+      opacity: 0.9;
     }
   </style>
 </head>
 <body>
 
-  <div class="card">
+  <div class="panel">
+    <div class="meeting">🚨 EMERGENCY MEETING 🚨</div>
     <div class="crewmate">👨‍🚀</div>
-    <div class="alert">🚨 EMERGENCY MEETING 🚨</div>
+
     <h1>Will you be my Valentine?</h1>
 
     <div class="buttons">
-      <button class="yes" onclick="voteYes()">YES ❤️</button>
-      <button class="no">NO ❌</button>
+      <button class="vote" onclick="showResult()">VOTE ❤️</button>
+      <button class="skip">SKIP VOTE</button>
     </div>
 
     <div class="result" id="result">
-      ❤️ NOT THE IMPOSTOR ❤️  
-      <br>Valentine accepted 🥰  
-      <br>See you on the spaceship 🚀
+      <strong>You were not An Impostor.</strong> ❤️  
+      <br><br>
+      Valentine accepted 🥰  
+      <br>
+      <span class="small">Crewmate victory ✨</span>
     </div>
   </div>
 
   <script>
-    function voteYes() {
+    function showResult() {
       document.getElementById("result").style.display = "block";
     }
   </script>
