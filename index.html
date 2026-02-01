@@ -32,17 +32,38 @@
       font-weight: bold;
       letter-spacing: 1px;
       color: #ff4d4d;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .crewmate {
-      font-size: 3.2rem;
-      margin-bottom: 8px;
+      font-size: 3rem;
+      margin-bottom: 10px;
     }
 
     h1 {
       font-size: 1.4rem;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+    }
+
+    .sus-text {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .sus-bar {
+      width: 100%;
+      height: 18px;
+      background: #555;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .sus-fill {
+      width: 92%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff4d4d, #ff9f43);
+      transition: width 1.2s ease;
     }
 
     .buttons {
@@ -57,23 +78,17 @@
       font-weight: bold;
       border-radius: 10px;
       border: none;
-    }
-
-    .vote {
-      background: #4caf50;
-      color: white;
       cursor: pointer;
     }
 
-    .vote:active {
-      transform: scale(0.97);
+    .yes {
+      background: #4caf50;
+      color: white;
     }
 
-    .skip {
-      background: #555;
-      color: #aaa;
-      cursor: not-allowed;
-      pointer-events: none; /* non-clickable */
+    .no {
+      background: #ff4d4d;
+      color: white;
     }
 
     .result {
@@ -81,12 +96,6 @@
       margin-top: 22px;
       font-size: 1.2rem;
       line-height: 1.4;
-      color: #a6ffb0;
-    }
-
-    .small {
-      font-size: 0.95rem;
-      opacity: 0.9;
     }
   </style>
 </head>
@@ -98,23 +107,32 @@
 
     <h1>Will you be my Valentine?</h1>
 
-    <div class="buttons">
-      <button class="vote" onclick="showResult()">VOTE ❤️</button>
-      <button class="skip">SKIP VOTE</button>
+    <div class="sus-text" id="susText">Sus level: 92%</div>
+    <div class="sus-bar">
+      <div class="sus-fill" id="susFill"></div>
     </div>
 
-    <div class="result" id="result">
-      <strong>You were not An Impostor.</strong> ❤️  
-      <br><br>
-      Valentine accepted 🥰  
-      <br>
-      <span class="small">Crewmate victory ✨</span>
+    <div class="buttons">
+      <button class="yes" onclick="voteYes()">VOTE YES ❤️</button>
+      <button class="no" onclick="voteNo()">VOTE NO ❌</button>
     </div>
+
+    <div class="result" id="result"></div>
   </div>
 
   <script>
-    function showResult() {
+    function voteYes() {
+      document.getElementById("susFill").style.width = "0%";
+      document.getElementById("susText").innerText = "Sus level: 0%";
       document.getElementById("result").style.display = "block";
+      document.getElementById("result").innerHTML =
+        "<strong>You were not An Impostor.</strong> ❤️<br>Crewmate victory ✨";
+    }
+
+    function voteNo() {
+      document.getElementById("result").style.display = "block";
+      document.getElementById("result").innerHTML =
+        "<strong>Anoush is not An Impostor </strong><br>Why would you do this 💔";
     }
   </script>
 
